@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mapa SZZ | Redesign</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigace, vyhledávání a filtry">
+      <section class="panel brand-panel">
+        <div class="brand-mark">SZZ</div>
+        <div>
+          <p class="eyebrow">Servis záložních zdrojů</p>
+          <h1>Mapa servisních míst</h1>
+        </div>
+      </section>
+
+      <section class="panel filters-panel" aria-labelledby="filters-title">
+        <div class="section-heading">
+          <h2 id="filters-title">Vyhledání</h2>
+          <span id="resultCount" class="count-pill">0 míst</span>
+        </div>
+        <label class="field">
+          <span>Fulltext</span>
+          <input id="searchInput" type="search" placeholder="Objekt, město, zákazník…" autocomplete="off" />
+        </label>
+        <div class="filter-grid" role="group" aria-label="Stav kontroly">
+          <button class="chip active" data-status="all">Vše</button>
+          <button class="chip" data-status="overdue">Propadlé</button>
+          <button class="chip" data-status="urgent">Méně než 7 dní</button>
+          <button class="chip" data-status="soon">7-30 dní</button>
+          <button class="chip" data-status="later">30-60 dní</button>
+          <button class="chip" data-status="ok">OK</button>
+          <button class="chip" data-status="noTerm">Bez termínu</button>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Souhrn stavů">
+        <article class="stat-card stat-card--overdue"><strong id="statOverdue">0</strong><span>Propadlé</span></article>
+        <article class="stat-card stat-card--soon"><strong id="statSoon">0</strong><span>Do 30 dní</span></article>
+        <article class="stat-card stat-card--ordered"><strong id="statOrdered">0</strong><span>Bez termínu</span></article>
+        <article class="stat-card stat-card--ok"><strong id="statOk">0</strong><span>V pořádku</span></article>
+      </section>
+
+      <section class="panel list-panel" aria-labelledby="critical-title">
+        <div class="section-heading">
+          <h2 id="critical-title">Prioritní místa</h2>
+          <button id="resetButton" class="ghost-button">Reset</button>
+        </div>
+        <div id="locationList" class="location-list"></div>
+      </section>
+    </aside>
+
+    <main class="workspace" aria-label="Mapa a detail servisního místa">
+      <section class="hero panel">
+        <div>
+          <p class="eyebrow">Operační přehled</p>
+          <h2>Rychlá orientace podle termínu, stavu a regionu</h2>
+        </div>
+        <div class="hero-actions">
+          <button class="primary-button">Nový protokol</button>
+          <button class="secondary-button">Přidat místo</button>
+        </div>
+      </section>
+
+      <section class="map-layout">
+        <section class="panel map-card" aria-labelledby="map-title">
+          <div class="section-heading">
+            <h2 id="map-title">Mapa</h2>
+            <span class="map-note">Kliknutím na bod otevřeš detail</span>
+          </div>
+          <div id="mapStage" class="map-stage" aria-label="Schematická mapa servisních míst"></div>
+        </section>
+
+        <section id="detailPanel" class="panel detail-card" aria-labelledby="detail-title">
+          <p class="eyebrow">Detail místa</p>
+          <h2 id="detail-title">Vyber místo v seznamu nebo mapě</h2>
+          <p id="detailMeta" class="muted">Zobrazí se termín, stav, technik a další servisní krok.</p>
+          <dl class="detail-grid">
+            <div><dt>Stav</dt><dd id="detailStatus">—</dd></div>
+            <div><dt>Region</dt><dd id="detailRegion">—</dd></div>
+            <div><dt>Další kontrola</dt><dd id="detailNext">—</dd></div>
+            <div><dt>Technik</dt><dd id="detailTech">—</dd></div>
+          </dl>
+          <div class="action-stack">
+            <button class="primary-button full">Otevřít protokol</button>
+            <button class="secondary-button full">Upravit údaje</button>
+            <button class="ghost-button full">Historie a fotografie</button>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
